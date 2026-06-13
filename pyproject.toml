@@ -12,8 +12,6 @@ license = { text = "Apache-2.0" }
 authors = [{ name = "Your Name" }]
 
 dependencies = [
-    "pre-commit",
-    "trimesh",
     "torch>=2",
     "torchvision",
     "einops",
@@ -21,30 +19,43 @@ dependencies = [
     "imageio",
     "numpy<2",
     "opencv-python",
-    "xformers",
-    "open3d",
-    "fastapi",
-    "uvicorn",
-    "requests",
-    "typer",
     "pillow",
     "omegaconf",
-    "evo",
-    "e3nn",
-    "moviepy",
-    "plyfile",
-    "pillow_heif",
     "safetensors",
-    "uvicorn",
-    "moviepy==1.0.3",
-    "typer>=0.9.0",
-    "pycolmap",
+    "addict",
+    "tqdm",
 ]
 
 [project.optional-dependencies]
-app = ["gradio>=5", "pillow>=9.0"] # requires that python3>=3.10
+core = []
+dev = ["pre-commit"]
+pose = ["evo"]
+cli = [
+    "depth-anything-3[pose]",
+    "fastapi",
+    "requests",
+    "typer>=0.9.0",
+    "uvicorn",
+]
+export = [
+    "matplotlib",
+    "moviepy==1.0.3",
+    "plyfile",
+    "pycolmap",
+    "trimesh",
+]
+bench = [
+    "open3d",
+    "plyfile",
+]
+app = [
+    "depth-anything-3[cli,export]",
+    "gradio>=5",
+    "pillow>=9.0",
+    "pillow_heif",
+] # requires that python3>=3.10
 gs = ["gsplat @ git+https://github.com/nerfstudio-project/gsplat.git@0b4dddf04cb687367602c01196913cde6a743d70"]
-all = ["depth-anything-3[app,gs]"]
+all = ["depth-anything-3[app,bench,cli,dev,export,gs,pose]"]
 
 
 [project.scripts]
